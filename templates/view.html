@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}{{ story.title }} - Comic Studio{% endblock %}
+{% block content %}
+<section class="reader-page fade-in">
+  <div class="comic-header">
+    <h1>{{ story.story.title }}</h1>
+    <div class="meta">{{ story.panels|length }} 格漫画</div>
+  </div>
+
+  {% if story.story.characters %}
+  <div class="characters">
+    {% for char in story.story.characters %}
+    <div class="char-card">
+      <span class="name">{{ char.name }}</span>
+      <span class="role">{{ char.role }}</span>
+      <div class="desc">{{ char.personality }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="summary" id="summaryToggle">
+    <h3>📖 故事梗概 <span class="toggle-icon">▼</span></h3>
+  </div>
+  <div class="summary-content" id="summaryContent" style="display:none;">
+    <p>{{ story.story.story_summary }}</p>
+  </div>
+
+  <div class="panel-flow">
+    {% for panel in story.panels %}
+    <div class="panel">
+      <img src="/{{ panel.local_path }}" alt="第{{ panel.panel_index }}格" loading="lazy">
+      <div class="panel-info">
+        {% if panel.story_panel %}
+        <div class="title">第{{ panel.panel_index }}格：{{ panel.story_panel.scene_title }}</div>
+        {% if panel.story_panel.narration %}
+        <div class="narration">{{ panel.story_panel.narration }}</div>
+        {% endif %}
+        {% for d in (panel.story_panel.dialogue or []) %}
+        <div class="panel-dialogue">
+          <span class="speaker">{{ d.speaker }}</span>
+          <span class="text">「{{ d.text }}」</span>
+        </div>
+        {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="reader-actions" style="text-align:center;margin:20px 0;">
+    <a href="{{ url_for('gallery') }}" class="btn btn-secondary">← 返回画廊</a>
+    <a href="{{ url_for('download_comic', job_id=job_id) }}" class="btn btn-secondary" style="margin-left:12px;">📦 ZIP</a>
+    <a href="{{ url_for('download_comic_pdf', job_id=job_id) }}" class="btn btn-primary" style="margin-left:12px;">📄 导出 PDF</a>
+  </div>
+</section>
+{% endblock %}

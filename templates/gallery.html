@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}画廊 - Comic Studio{% endblock %}
+{% block content %}
+<section class="gallery-page fade-in">
+  <h1 style="font-size:1.8em;font-weight:700;margin-bottom:20px;">🖼️ 我的画廊</h1>
+
+  {% if jobs and jobs|length > 0 %}
+    <div class="card-grid">
+      {% for job in jobs %}
+        <div class="card gallery-card">
+          <a href="/view/{{ job.dir }}" class="card-link" style="text-decoration:none;color:inherit;">
+            <div class="card-thumb">
+              {% if job.thumbnail %}
+                <img src="{{ job.thumbnail }}" alt="{{ job.title }}" class="card-img">
+              {% else %}
+                <div class="card-thumb-placeholder" style="aspect-ratio:4/5;background:var(--bg-secondary);display:flex;align-items:center;justify-content:center;font-size:3em;">📖</div>
+              {% endif %}
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">{{ job.title }}</h3>
+              <div class="card-meta">
+                <span>👥 {{ job.char_count }} 角色</span>
+                <span>📄 {{ job.panel_count }} 格</span>
+              </div>
+            </div>
+          </a>
+          <div class="card-actions" style="padding:8px 16px 12px;display:flex;gap:8px;">
+            <button class="btn btn-danger btn-delete" data-dir="{{ job.dir }}" data-title="{{ job.title }}" style="width:100%;justify-content:center;padding:6px 12px;font-size:0.85em;">
+              🗑️ 删除
+            </button>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <div class="icon">🎨</div>
+      <p>还没有作品，去创作一篇吧</p>
+      <a href="{{ url_for('create_page') }}" class="btn btn-primary">开始创作</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

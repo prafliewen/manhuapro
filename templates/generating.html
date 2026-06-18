@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}生成中 - Comic Studio{% endblock %}
+{% block content %}
+<div class="progress-container fade-in" id="progressPage" data-job-id="{{ job_id }}">
+  <div class="progress-title">{{ title }}</div>
+  <div class="progress-step" id="progressStep">📝 准备创作...（30秒后开始更新）</div>
+
+  <div class="progress-bar-track">
+    <div class="progress-bar-fill" id="progressFill" style="width: 5%"></div>
+  </div>
+  <div class="progress-pct" id="progressPct">0%</div>
+
+  <div style="margin-top:24px;">
+    <div class="spinner" style="margin:0 auto;"></div>
+  </div>
+  <p style="color:var(--text-muted);font-size:0.85em;margin-top:12px;">AI 正在创作中，请耐心等待...</p>
+</div>
+{% endblock %}

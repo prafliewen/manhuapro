@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}创作 - Comic Studio{% endblock %}
+{% block content %}
+<section class="create-page fade-in">
+  <div class="hero">
+    <h1>创作新漫画</h1>
+    <p>输入主题或上传故事，AI 帮你完成从故事到画面的全部创作</p>
+  </div>
+
+  <form id="createForm" class="create-form">
+    <!-- 创作模式切换 -->
+    <div class="form-group">
+      <label>创作模式</label>
+      <div class="style-group" id="modeTabs">
+        <button type="button" class="style-btn active" data-mode="theme" style="border-radius:20px;">💡 主题创作</button>
+        <button type="button" class="style-btn" data-mode="upload" style="border-radius:20px;">📄 上传故事</button>
+      </div>
+    </div>
+
+    <!-- 主题模式 -->
+    <div id="themeMode">
+      <div class="form-group">
+        <label for="themeInput">故事主题</label>
+        <textarea id="themeInput" rows="3" placeholder="例如：一只想变成星星的蒲公英种子&#10;一个程序员和TA的AI猫伙伴&#10;饺子与汤圆的中秋奇遇"></textarea>
+      </div>
+    </div>
+
+    <!-- 上传故事模式 -->
+    <div id="uploadMode" style="display:none;">
+      <div class="form-group">
+        <label for="storyFileInput">上传故事文件</label>
+        <input type="file" id="storyFileInput" accept=".txt,.md" style="font-size:0.9em;padding:8px;">
+      </div>
+      <div class="form-group">
+        <label for="storyTextInput">或直接粘贴故事内容</label>
+        <textarea id="storyTextInput" rows="8" placeholder="在这里粘贴你的故事内容，AI 会根据你的故事改编为漫画剧本...&#10;&#10;示例：&#10;从前有一只小猫叫咪咪，它梦想着飞到月球上去。一天晚上，它遇到了一只萤火虫，萤火虫说可以帮助它实现梦想..."></textarea>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>视觉风格</label>
+      <div class="style-group">
+        <button type="button" class="style-btn active" data-style="可爱信息图风格">🌸 可爱</button>
+        <button type="button" class="style-btn" data-style="赛博朋克信息图风格">🤖 赛博朋克</button>
+        <button type="button" class="style-btn" data-style="水墨信息图风格">🖌️ 水墨</button>
+        <button type="button" class="style-btn" data-style="温暖治愈信息图风格">🌿 治愈</button>
+        <button type="button" class="style-btn" data-style="科幻信息图风格">🚀 科幻</button>
+      </div>
+      <input type="hidden" id="styleInput" value="可爱信息图风格">
+    </div>
+
+    <div class="form-group">
+      <label>
+        格数：
+        <span class="range-value" id="panelValue">6</span> 格
+        <label style="margin-left:16px;font-size:0.88em;color:var(--text-muted);cursor:pointer;">
+          <input type="checkbox" id="autoPanels"> 自动适配
+        </label>
+      </label>
+      <input type="range" id="panelRange" min="1" max="200" value="6">
+    </div>
+
+    <div class="form-group">
+      <label for="layoutSelect">排版布局</label>
+      <select id="layoutSelect">
+        <option value="vertical">竖排（适合手机阅读）</option>
+        <option value="horizontal">横排（适合桌面）</option>
+        <option value="masonry">网格瀑布流</option>
+        <option value="manga">Manga 双栏</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="sizeSelect">画面比例</label>
+      <select id="sizeSelect">
+        <option value="4:5">竖版 4:5（手机推荐）</option>
+        <option value="16:9">横版 16:9（宽屏）</option>
+        <option value="1:1">方形 1:1</option>
+        <option value="3:2">横版 3:2</option>
+        <option value="9:16">竖版 9:16</option>
+      </select>
+    </div>
+
+    <div class="form-actions" style="margin-top: 28px;">
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px 28px;font-size:1.1em;">
+        🚀 开始创作
+      </button>
+    </div>
+  </form>
+</section>
+{% endblock %}

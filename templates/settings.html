@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}设置 - Comic Studio{% endblock %}
+{% block content %}
+<section class="settings-page fade-in">
+  <h1 style="font-size:1.8em;font-weight:700;margin-bottom:20px;">⚙️ 设置</h1>
+
+  {% if saved %}
+  <div class="alert alert-success">✅ 设置已保存！</div>
+  {% endif %}
+  {% if error %}
+  <div class="alert alert-error">{{ error }}</div>
+  {% endif %}
+
+  <!-- API Key -->
+  <div class="card" style="padding:24px;max-width:500px;margin-bottom:24px;">
+    <form id="settingsForm" action="{{ url_for('settings') }}" method="POST">
+      <div class="form-group">
+        <label for="api_key">SenseNova API Key</label>
+        <input type="password" id="api_key" name="api_key"
+               placeholder="sk- 开头的密钥"
+               style="width:100%;">
+        <p style="color:var(--text-muted);font-size:0.85em;margin-top:6px;">
+          {% if has_key %}
+          ✅ 已配置
+          {% else %}
+          ❌ 未配置
+          {% endif %}
+          · 可在 <a href="https://platform.sensenova.cn" target="_blank" style="color:var(--accent-cyan);">SenseNova 控制台</a> 获取
+        </p>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">💾 保存</button>
+    </form>
+  </div>
+
+  <!-- 模型配置（当前状态） -->
+  <div class="card" style="padding:24px;max-width:500px;">
+    <h3 style="margin-bottom:14px;color:var(--accent-purple);">🧠 模型配置</h3>
+    <p style="font-size:0.85em;color:var(--text-muted);margin-bottom:14px;">
+      可通过 <code style="background:var(--bg-secondary);padding:2px 6px;border-radius:4px;">.env</code> 文件自定义以下模型：
+    </p>
+    <table style="width:100%;font-size:0.88em;border-collapse:collapse;">
+      <tr>
+        <td style="padding:8px 4px;color:var(--text-secondary);">🎨 故事创作</td>
+        <td style="padding:8px 4px;font-family:monospace;">{{ models.story_model }}</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 4px;color:var(--text-secondary);">🖼️ 图像生成</td>
+        <td style="padding:8px 4px;font-family:monospace;">{{ models.image_model }}</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 4px;color:var(--text-secondary);">📝 分镜描述</td>
+        <td style="padding:8px 4px;font-family:monospace;">{{ models.describe_model }}</td>
+      </tr>
+    </table>
+    <p style="font-size:0.82em;color:var(--text-muted);margin-top:12px;line-height:1.6;">
+      环境变量名：
+      <code style="background:var(--bg-secondary);padding:1px 5px;border-radius:3px;">COMIC_STORY_MODEL</code> ·
+      <code style="background:var(--bg-secondary);padding:1px 5px;border-radius:3px;">COMIC_IMAGE_MODEL</code> ·
+      <code style="background:var(--bg-secondary);padding:1px 5px;border-radius:3px;">COMIC_DESCRIBE_MODEL</code>
+    </p>
+  </div>
+</section>
+{% endblock %}

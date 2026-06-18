@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ story.title }} - 漫画创作系统</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
+    background: #f5f0eb;
+    color: #333;
+    padding: 20px;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  /* 标题区 */
+  .header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #fce4ec, #fff3e0, #e3f2fd);
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .header h1 {
+    font-size: 2.2em;
+    color: #d81b60;
+    margin-bottom: 10px;
+  }
+  .header .meta {
+    color: #666;
+    font-size: 0.95em;
+  }
+  /* 角色介绍 */
+  .characters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin: 20px 0 30px;
+  }
+  .char-card {
+    background: white;
+    border-radius: 12px;
+    padding: 12px 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-left: 4px solid #f48fb1;
+    min-width: 140px;
+  }
+  .char-card .name {
+    font-weight: 700;
+    color: #d81b60;
+  }
+  .char-card .role {
+    font-size: 0.85em;
+    color: #999;
+    margin-left: 6px;
+  }
+  .char-card .desc {
+    font-size: 0.85em;
+    color: #666;
+    margin-top: 4px;
+  }
+  /* 漫画网格 */
+  .comic-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+  }
+  {% if layout == "masonry" %}
+  .comic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 24px;
+  }
+  {% endif %}
+  {% if layout == "manga" %}
+  .comic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    direction: rtl;
+  }
+  .comic-grid > * { direction: ltr; }
+  {% endif %}
+  /* 单格面板 */
+  .panel {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+    width: 100%;
+    max-width: 500px;
+  }
+  .panel:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+  }
+  .panel img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .panel-info {
+    padding: 14px 18px;
+  }
+  .panel-title {
+    font-weight: 600;
+    color: #d81b60;
+    font-size: 0.95em;
+    margin-bottom: 6px;
+  }
+  .panel-narration {
+    color: #666;
+    font-size: 0.88em;
+    line-height: 1.5;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .panel-dialogue {
+    background: #fafafa;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 4px 0;
+  }
+  .panel-dialogue .speaker {
+    font-weight: 600;
+    color: #5c6bc0;
+    font-size: 0.85em;
+  }
+  .panel-dialogue .text {
+    color: #444;
+    font-size: 0.9em;
+    margin-left: 8px;
+  }
+  /* 故事摘要 */
+  .summary {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin: 30px 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    line-height: 1.7;
+    color: #555;
+  }
+  .summary h3 {
+    color: #d81b60;
+    margin-bottom: 10px;
+  }
+  /* 页脚 */
+  .footer {
+    text-align: center;
+    padding: 30px;
+    color: #aaa;
+    font-size: 0.85em;
+  }
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.6em; }
+    {% if layout == "manga" %}
+    .comic-grid { grid-template-columns: 1fr; direction: ltr; }
+    {% endif %}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>{{ story.title }}</h1>
+    <div class="meta">风格：{{ story_style }} | 共 {{ panels|length }} 格 | 由 SenseNova AI 创作</div>
+  </div>
+
+  {% if story.characters %}
+  <div class="characters">
+    {% for char in story.characters %}
+    <div class="char-card">
+      <span class="name">{{ char.name }}</span>
+      <span class="role">{{ char.role }}</span>
+      <div class="desc">{{ char.personality }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="comic-grid">
+    {% for panel in panels %}
+    <div class="panel">
+      <img src="{{ panel.local_path }}" alt="第{{ panel.panel_index }}格">
+      <div class="panel-info">
+        {% if panel.story_panel and panel.story_panel.get("scene_title") %}
+        <div class="panel-title">第{{ panel.panel_index }}格：{{ panel.story_panel.scene_title }}</div>
+        {% endif %}
+        {% if panel.story_panel and panel.story_panel.get("narration") %}
+        <div class="panel-narration">{{ panel.story_panel.narration }}</div>
+        {% endif %}
+        {% if panel.story_panel and panel.story_panel.get("dialogue") %}
+          {% for d in panel.story_panel.dialogue %}
+          <div class="panel-dialogue">
+            <span class="speaker">{{ d.speaker }}</span>
+            <span class="text">{{ d.text }}</span>
+          </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if story.story_summary %}
+  <div class="summary">
+    <h3>故事梗概</h3>
+    <p>{{ story.story_summary }}</p>
+  </div>
+  {% endif %}
+
+  <div class="footer">
+    由 Hermes Agent × SenseNova API 自动创作
+  </div>
+</div>
+</body>
+</html>

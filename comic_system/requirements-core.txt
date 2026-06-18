@@ -1,0 +1,5 @@
+# comic-system 核心依赖
+# 安装: pip install -r comic_system/requirements-core.txt
+httpx>=0.27,<1.0
+pillow>=10.0,<12.0
+jinja2>=3.1,<4.0
